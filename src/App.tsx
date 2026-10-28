@@ -10,6 +10,7 @@ import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Work } from "@/components/sections/Work";
 import { Experience } from "@/components/sections/Experience";
+import { GameDev } from "@/components/sections/GameDev";
 import { Toolbox } from "@/components/sections/Toolbox";
 import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
@@ -45,6 +46,7 @@ function App() {
         <About />
         <Work />
         <Experience />
+        <GameDev />
         <Toolbox />
         <Education />
         <Contact />

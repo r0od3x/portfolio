@@ -18,7 +18,7 @@ npm run lint
 src/
   components/
     layout/     Preloader, Navbar, Cursor
-    sections/   Hero, About, Work, Experience, Toolbox, Education, Contact (+ footer)
+    sections/   Hero, About, Work, Experience, GameDev, Toolbox, Education, Contact (+ footer)
     figures/    Animated SVG diagrams for each project + useFigure (shared choreography)
     ui/         PixelPortrait (canvas), Marquee, SectionLabel, RollText, ScrambleText,
                 LiveClock, ScrollProgress
@@ -33,6 +33,8 @@ scripts/
 ## Editing content
 
 All text lives in `src/data/content.ts`. Words wrapped in `*asterisks*` in the About statement render as serif-italic accents. After changing experience or projects, update and re-run `python scripts/gen_resume.py` so the downloadable résumé stays in sync.
+
+Game trailers live in `public/media/` as 720p silent H.264 (`-movflags +faststart`) with a WebP poster; keep each under ~5 MB.
 
 The hero portrait is drawn from `public/avatar.webp` (the GitHub avatar); replace that file to change it.
 

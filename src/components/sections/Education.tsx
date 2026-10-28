@@ -21,7 +21,7 @@ export function Education() {
 
   return (
     <section ref={sectionRef} id="education" className="page-x pb-40 pt-16 md:pb-56">
-      <SectionLabel index="05" label="Education & certificates" note="2022 → 2027" />
+      <SectionLabel index="06" label="Education & certificates" note="2022 → 2027" />
 
       <ul className="mt-14 md:mt-20">
         {education.map((row) => (

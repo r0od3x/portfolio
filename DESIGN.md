@@ -53,6 +53,7 @@ GSAP 3.15 with ScrollTrigger, SplitText, ScrambleText, DrawSVG, MotionPath and C
 | Marquee | Velocity-reactive, paused off-screen |
 | Work | Sticky panels stack; covered panel scales/darkens; figures draw in then loop while visible |
 | Experience | Vertical timeline 2022 → now: line draws on scroll, comet at its tip, icons light up as it passes |
+| Game dev | Video panels wipe in; trailers load near the viewport, autoplay muted while visible, pause off-screen; poster + Play button under reduced motion |
 | Toolbox / Education | Line-mask reveals; CSS-only hovers |
 | Contact | Paper sheet; footer name rises with scroll |
 

@@ -73,7 +73,7 @@ export function Contact() {
       id="contact"
       className="page-x relative z-10 overflow-hidden rounded-t-[28px] bg-paper pt-24 text-on-paper md:rounded-t-[44px] md:pt-32"
     >
-      <SectionLabel index="06" label="Contact" note={profile.availability} tone="paper" />
+      <SectionLabel index="07" label="Contact" note={profile.availability} tone="paper" />
 
       <h2
         ref={titleRef}

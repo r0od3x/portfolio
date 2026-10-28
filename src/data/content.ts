@@ -216,6 +216,60 @@ export const archive: MiniProject[] = [
   },
 ];
 
+export type Game = {
+  slug: string;
+  index: string;
+  name: string;
+  tagline: string;
+  description: string;
+  facts: string[];
+  stack: string[];
+  status: string;
+  video: string;
+  poster: string;
+  caption: string;
+};
+
+// Game dev, as a hobby. Videos are 720p silent web encodes of the trailers.
+export const games: Game[] = [
+  {
+    slug: "save-the-rabbits",
+    index: "G1",
+    name: "Save the Rabbits!",
+    tagline: "Hold off foxes that evolved their own hunting.",
+    description:
+      "You're a park ranger defending a rabbit colony in a forest clearing. The foxes aren't scripted: each one runs a small neural network whose weights came out of a genetic algorithm, and every wave brings a later generation.",
+    facts: [
+      "Fox brains trained over 150 generations in EvoLab, my artificial-life lab",
+      "Generation-150 foxes catch 24 rabbits where generation 1 catches 3",
+      "Shipped on the web (TypeScript, Babylon.js), now being ported to Godot",
+    ],
+    stack: ["Godot 4.4", "GDScript", "TypeScript", "Neuroevolution"],
+    status: "Released on the web",
+    video: "/media/save-the-rabbits.mp4",
+    poster: "/media/save-the-rabbits.webp",
+    caption: "Gameplay, first person",
+  },
+  {
+    slug: "totally-normal-chess",
+    index: "G2",
+    name: "Totally Normal Chess",
+    tagline: "Chess, but not quite.",
+    description:
+      "Real chess, played with a deck of power-up cards that bend the rules. The 3D board, the camera and the whole interface are built in code on a shared design system.",
+    facts: [
+      "Bot opponent that looks 1 to 4 moves ahead and scores positions by material and placement",
+      "A separate, lighter policy decides when the bot plays its cards",
+      "Deck builder, power-ups, profile and lobby screens on one set of design tokens",
+    ],
+    stack: ["Godot 4.3", "GDScript", "Game AI"],
+    status: "In development",
+    video: "/media/totally-normal-chess.mp4",
+    poster: "/media/totally-normal-chess.webp",
+    caption: "Reel",
+  },
+];
+
 export type TimelineItem = {
   date: string;
   year: string;

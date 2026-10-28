@@ -32,7 +32,7 @@ export function Toolbox() {
 
   return (
     <section ref={sectionRef} id="toolbox" className="page-x py-32 md:py-44">
-      <SectionLabel index="04" label="Toolbox" note="Roughly in order of use" />
+      <SectionLabel index="05" label="Toolbox" note="Roughly in order of use" />
 
       <h2 className="mt-14 max-w-[18ch] text-[clamp(2.4rem,5.4vw,5.4rem)] font-medium leading-[0.95] tracking-[-0.045em] md:mt-20">
         What I reach for <span className="serif-i tracking-[-0.02em] text-fg-2">most days.</span>

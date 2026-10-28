@@ -112,7 +112,7 @@ export function Preloader({ onReveal, onDone }: PreloaderProps) {
           </span>
         </div>
         <span className="mt-6 block h-px bg-line-2">
-          <span ref={barRef} className="block h-full origin-left scale-x-0 bg-accent" />
+          <span ref={barRef} className="block h-full origin-left bg-accent" style={{ transform: "scaleX(0)" }} />
         </span>
       </div>
     </div>
