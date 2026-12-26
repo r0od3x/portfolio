@@ -1,18 +1,15 @@
-import { defineConfig, loadEnv, type Plugin } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
 
-// Injects the public site URL into index.html (canonical, Open Graph,
-// JSON-LD) and emits robots.txt + sitemap.xml. Set VITE_SITE_URL in
-// .env.production or in your host's environment variables, e.g.
-// VITE_SITE_URL=https://redaghalbi.dev
+// The site's public address: canonical link, Open Graph, JSON-LD, sitemap.
+const SITE_URL = 'https://www.ghalbireda.com'
+
+// Puts the address into index.html and emits robots.txt + sitemap.xml.
 function siteMeta(siteUrl: string): Plugin {
   return {
     name: 'site-meta',
     transformIndexHtml(html) {
-      // A relative canonical is worse than none, so drop it until a URL is set.
-      if (!siteUrl) html = html.replace(/\s*<link rel="canonical"[^>]*>/, '')
       return html.replaceAll('%SITE_URL%', siteUrl)
     },
     generateBundle() {
@@ -37,21 +34,16 @@ function siteMeta(siteUrl: string): Plugin {
   }
 }
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '')
-  const siteUrl = (env.VITE_SITE_URL ?? '').replace(/\/+$/, '')
-
-  return {
-    plugins: [react(), tailwindcss(), siteMeta(siteUrl)],
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, './src'),
-      },
+export default defineConfig({
+  plugins: [react(), siteMeta(SITE_URL)],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
     },
-    build: {
-      // The 3D hero illustration (three.js) is lazy-loaded in its own chunk
-      // and is expected to be large.
-      chunkSizeWarningLimit: 1000,
-    },
-  }
+  },
+  build: {
+    // The 3D floor (three.js and the fox simulation) loads in its own chunk
+    // and is expected to be large.
+    chunkSizeWarningLimit: 1000,
+  },
 })

@@ -1,370 +1,141 @@
-// All site copy lives here. Facts come from the CV and github.com/r0od3x.
+// Every word on the site lives here. Facts come from the CV, the repositories
+// and the projects' own measurements; nothing is rounded up.
 
 export const profile = {
   name: "Mohamed Reda Ghalbi",
-  firstName: "Reda",
-  lastName: "Ghalbi",
-  role: "AI & Data Science Engineering Student",
-  location: "Casablanca, Morocco",
-  timeZone: "Africa/Casablanca",
-  school: "EMSI Casablanca",
   email: "ghalbimohamedreda@gmail.com",
-  availability: "Open to a PFE or internship, 2026–27",
-  socials: {
-    github: "https://github.com/r0od3x",
-    linkedin: "https://www.linkedin.com/in/mohamed-reda-ghalbi-941b1126b/",
-    resume: "/resume.pdf",
-  },
+  github: "https://github.com/r0od3x",
+  linkedin: "https://www.linkedin.com/in/mohamed-reda-ghalbi-941b1126b/",
+  resume: "/resume.pdf",
 };
 
-export const about = {
-  // Rendered with a scroll-driven reading effect; *asterisks* mark serif accents.
-  statement:
-    "Most of what I build starts in a notebook and ends somewhere less *glamorous*: an API, a mobile app, a pipeline that runs every night. I've done that for FedEx, for a paper & cardboard manufacturer, and this summer for a *bank*. Off the keyboard I'm on a judo mat. I took silver at the national Coupe du Trône in 2024, and I referee now too.",
-  facts: [
-    { label: "Based in", value: "Casablanca, Morocco", note: "GMT+1" },
-    { label: "Studying", value: "AI & Data Science engineering, EMSI", note: "2022 → 2027" },
-    { label: "Speaks", value: "Arabic, French, English", note: "+ a little German" },
-    { label: "Off-screen", value: "Judoka & referee", note: "Silver, Coupe du Trône '24" },
-  ],
-};
-
-export const marqueeWords = [
-  "Computer vision",
-  "LLM agents",
-  "Forecasting",
-  "Data pipelines",
-  "Full-stack",
-  "Deep learning",
+/** The links in the top bar. */
+export const nav = [
+  { act: "maintidoc", label: "Work" },
+  { act: "record", label: "Experience" },
+  { act: "chess", label: "Games" },
+  { act: "skills", label: "Skills" },
+  { act: "contact", label: "Contact" },
 ];
 
-export type SkillGroup = { id: string; title: string; skills: string[] };
-
-export const skillGroups: SkillGroup[] = [
-  { id: "dl", title: "Deep learning", skills: ["PyTorch", "EfficientNet", "ResNet", "Multi-task regression", "Deep Q-Learning", "OpenCV"] },
-  { id: "ai", title: "LLMs & agents", skills: ["LangGraph", "LangChain", "RAG", "ChromaDB", "OpenAI & Claude APIs", "MCP"] },
-  { id: "ml", title: "ML & data", skills: ["Scikit-learn", "Pandas", "NumPy", "Time-series forecasting", "Matplotlib", "Seaborn"] },
-  { id: "data", title: "Data engineering", skills: ["SQL", "PostgreSQL", "MongoDB", "ETL pipelines", "Tesseract OCR"] },
-  { id: "backend", title: "Backend", skills: ["Python", "FastAPI", "Flask", "Node / Express", "ASP.NET Core", "Laravel"] },
-  { id: "frontend", title: "Interfaces", skills: ["React", "Flutter", "React Native", "Streamlit", "HTML / CSS"] },
-  { id: "tools", title: "Daily tools", skills: ["Git", "Linux", "Jupyter", "Google Colab", "Kaggle"] },
+export const news = [
+  { when: "Dec 2026", what: "MaintiDoc runs end to end: search, cited answer, approved ticket. Tested on 150 scenarios." },
+  { when: "Autumn 2026", what: "Started the Master IA2 of Université Côte d’Azur, alongside my engineering degree." },
+  { when: "Oct 2026", what: "Finished the web version of Save the Rabbits! and began rebuilding it in Godot." },
+  { when: "Sep 2026", what: "Wrote minixgb, a gradient boosting library in C++." },
+  { when: "Summer 2026", what: "Data science internship at Crédit du Maroc, forecasting branch cash flows." },
 ];
-
-export type Figure = "nutrivision" | "medai" | "customs" | "sugarsight";
 
 export type Project = {
-  slug: string;
-  index: string;
+  act: string;
   name: string;
-  tagline: string;
-  description: string;
-  highlights: string[];
-  stack: string[];
-  metrics: { label: string; value: string }[];
-  context: string;
-  year: string;
-  figure: Figure;
-  figureCaption: string;
+  line: string;
+  body: string;
+  /** Only shown when the 3D floor is running. */
+  live?: string;
+  facts: { value: string; label: string }[];
+  stack: string;
   repo?: string;
+  note: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: "nutrivision-ai",
-    index: "01",
+    act: "maintidoc",
+    name: "MaintiDoc",
+    line: "An assistant for storage maintenance that shows its sources.",
+    body: "The same amber light means different things on different machines. A technician asks a question, with a photo if it helps. MaintiDoc identifies the model, answers with the manual pages it used, and drafts a ticket that a second person approves.",
+    facts: [
+      { value: "150", label: "test scenarios" },
+      { value: "97%", label: "had the right page in the top 5" },
+      { value: "0", label: "documents leaked across access rights" },
+    ],
+    stack: "LangGraph, Qdrant, BGE-M3, MCP, FastAPI",
+    repo: "https://github.com/r0od3x/maintidoc",
+    note: "Measured on a fictional set of manuals written for the project.",
+  },
+  {
+    act: "minixgb",
+    name: "minixgb",
+    line: "Gradient boosting, written from scratch in C++.",
+    body: "I wanted to know how XGBoost works inside, so I built the core of it: a multithreaded C++ engine, an R package, and exact TreeSHAP to explain each prediction. A CUDA version is in progress.",
+    live: "The surface here is a small version, fitted in your browser. Scrolling adds trees.",
+    facts: [
+      { value: "110×", label: "faster after switching to histograms (381.6 s to 3.4 s)" },
+      { value: "24×", label: "faster TreeSHAP, by allocating less memory" },
+    ],
+    stack: "C++, OpenMP, R, CUDA",
+    note: "100,000 rows, 30 features, 100 rounds. The code is still private.",
+  },
+  {
+    act: "nutrivision",
     name: "NutriVision AI",
-    tagline: "Calories and macros from one photo of a meal.",
-    description:
-      "A fine-tuned EfficientNet-B3 that looks at a dish and predicts calories, mass, protein, fat and carbs directly, with no food database lookup. FastAPI serves it; a Flutter app puts it in your hand.",
-    highlights: [
-      "Multi-task regression head on Nutrition5K (lab-measured cafeteria dishes)",
-      "Huber loss, warm-up + cosine schedule, selective fine-tuning of the backbone",
-      "LLM-written nutrition coaching on top of the predictions",
+    line: "Calories and macronutrients from a single photo.",
+    body: "A fine-tuned EfficientNet-B3 predicts calories, mass, protein, fat and carbohydrates directly from the image, with no food database behind it. It’s served by FastAPI and used through a Flutter app.",
+    facts: [
+      { value: "36.4", label: "kcal average error on Nutrition5K" },
+      { value: "17%", label: "lower than Google Research’s published baseline (44.0)" },
     ],
-    stack: ["PyTorch", "EfficientNet-B3", "FastAPI", "Flutter"],
-    metrics: [
-      { label: "Calorie MAE, Nutrition5K", value: "36.4 kcal" },
-      { label: "vs. Google Research baseline", value: "−17.3%" },
-    ],
-    context: "Academic · team of 2",
-    year: "2026",
-    figure: "nutrivision",
-    figureCaption: "Photo in, five numbers out",
+    stack: "PyTorch, EfficientNet-B3, FastAPI, Flutter",
     repo: "https://github.com/r0od3x/NutriVision-AI",
+    note: "Built by a team of two.",
   },
   {
-    slug: "medai",
-    index: "02",
+    act: "medai",
     name: "MedAI",
-    tagline: "Medical pre-consultation, run by a team of agents.",
-    description:
-      "A LangGraph pipeline where a triage agent interviews the patient, a doctor validates and prescribes, and a synthesis agent writes the report. The doctor stays in the loop for every decision.",
-    highlights: [
-      "Orchestrator → triage → doctor validation → synthesis, with shared state",
-      "Adaptive questionnaire; LLM flags symptoms, hypotheses and red flags",
-      "FastAPI backend, Streamlit UI, resumable consultation history",
+    line: "AI agents that prepare a consultation, with a doctor in control.",
+    body: "One agent interviews the patient, one flags what looks urgent, one writes the report. Before the report, the process stops and waits for a doctor to approve it.",
+    facts: [
+      { value: "4", label: "steps: intake, triage, doctor, report" },
+      { value: "1", label: "approval only a doctor can give" },
     ],
-    stack: ["LangGraph", "LangChain", "OpenAI", "FastAPI", "Streamlit"],
-    metrics: [
-      { label: "Agents in the graph", value: "4" },
-      { label: "Human in the loop", value: "Always" },
-    ],
-    context: "Academic",
-    year: "2026",
-    figure: "medai",
-    figureCaption: "One consultation, four hand-offs",
+    stack: "LangGraph, FastAPI, Streamlit, GPT-4o",
     repo: "https://github.com/r0od3x/projet_agentic_med_ai",
-  },
-  {
-    slug: "customs",
-    index: "03",
-    name: "Customs certificates",
-    tagline: "A folder of PDFs becomes a finished certificate.",
-    description:
-      "Built during my internship at GPC, a paper & cardboard manufacturer. It reads product sheets and invoices, computes paper weights, allocates them against customs declarations and fills in the paperwork.",
-    highlights: [
-      "pdfminer for native text, Tesseract OCR fallback for scans",
-      "FIFO allocation against the declarations ledger in PostgreSQL",
-      "Certificates generated from Excel templates, exported to XLSX + PDF",
-    ],
-    stack: ["Python", "Tesseract", "PostgreSQL", "CustomTkinter", "xlwings"],
-    metrics: [
-      { label: "Input", value: "PDF folder" },
-      { label: "Output", value: "XLSX + PDF" },
-    ],
-    context: "Internship · GPC",
-    year: "2025",
-    figure: "customs",
-    figureCaption: "Scan, extract, allocate, print",
-    repo: "https://github.com/r0od3x/gestionfacture",
-  },
-  {
-    slug: "sugarsight",
-    index: "04",
-    name: "SugarSight",
-    tagline: "Diabetes risk from eight numbers.",
-    description:
-      "A Random Forest trained on the Pima Indians dataset, served through FastAPI as a web form and a REST endpoint, with LLM-written replies to user feedback.",
-    highlights: [
-      "Engineered features from Glucose × BMI ratios",
-      "Documented POST /predict endpoint for other apps",
-      "Environment-based config, no secrets in code",
-    ],
-    stack: ["Scikit-learn", "FastAPI", "OpenAI API", "GSAP"],
-    metrics: [
-      { label: "Test accuracy", value: "~81%" },
-      { label: "Input features", value: "8" },
-    ],
-    context: "Academic",
-    year: "2025",
-    figure: "sugarsight",
-    figureCaption: "Eight indicators, one forest, one answer",
-    repo: "https://github.com/r0od3x/SugarSight",
+    note: "Academic project, not a medical device.",
   },
 ];
 
-export type MiniProject = {
-  name: string;
-  description: string;
-  stack: string;
-  year: string;
-  repo: string;
-};
-
-export const archive: MiniProject[] = [
-  {
-    name: "Snake, Deep Q-Learning",
-    description: "An agent that teaches itself Snake. Averages ~30 points a game.",
-    stack: "PyTorch · Pygame",
-    year: "2026",
-    repo: "https://github.com/r0od3x/snake-ai-dqn",
-  },
-  {
-    name: "Agentic RAG labs",
-    description: "Prompting → RAG over PDFs → tool-calling agents.",
-    stack: "LangGraph · ChromaDB",
-    year: "2026",
-    repo: "https://github.com/r0od3x/TP_multiai",
-  },
-  {
-    name: "Renting",
-    description: "Airbnb-style platform: renters, sellers, admins, JWT roles.",
-    stack: "ASP.NET Core · MongoDB · React",
-    year: "2025",
-    repo: "https://github.com/r0od3x/rentingsite",
-  },
-  {
-    name: "Casa Dojo",
-    description: "Roster, belts and payments for a real judo club.",
-    stack: "React · Express",
-    year: "2025",
-    repo: "https://github.com/r0od3x/casadojo",
-  },
-  {
-    name: "Iaido scoreboard",
-    description: "Keyboard-driven tournament scoreboard, solo and team.",
-    stack: "Python · Tkinter",
-    year: "2025",
-    repo: "https://github.com/r0od3x/iaido-scoreboard",
-  },
-  {
-    name: "HM-Helper API",
-    description: "Laravel mock of remote brand servers, with tests.",
-    stack: "Laravel · PHPUnit",
-    year: "2025",
-    repo: "https://github.com/r0od3x/php-api",
-  },
+export type Item = { name: string; what: string; year: string; href: string; play?: boolean };
+export const more: Item[] = [
+  { name: "Snake.io", what: "Twelve species of snake driven by Reynolds steering behaviours. Two can play over Wi-Fi.", year: "2026", href: "https://r0od3x.github.io/SnakeioClone/", play: true },
+  { name: "Darwin GP", what: "Racing drivers whose neural networks evolved over hundreds of generations.", year: "2026", href: "https://r0od3x.github.io/DarwinGP/", play: true },
+  { name: "Gestion des arbitres", what: "Assigns referees to tournaments and notifies them over WhatsApp.", year: "2026", href: "https://github.com/r0od3x/gestion-arbitres" },
+  { name: "MIAGED", what: "Second-hand clothing app that recognises the garment on the device.", year: "2026", href: "https://github.com/r0od3x/miaged-flutter" },
+  { name: "Snake, self-taught", what: "Deep Q-learning. It averages about 30 points a game.", year: "2026", href: "https://github.com/r0od3x/snake-ai-dqn" },
+  { name: "Customs certificates", what: "Turns a folder of PDFs into completed customs paperwork. Built for GPC.", year: "2025", href: "https://github.com/r0od3x/gestionfacture" },
+  { name: "SugarSight", what: "Diabetes risk from eight measurements, with about 81% test accuracy.", year: "2025", href: "https://github.com/r0od3x/SugarSight" },
+  { name: "Casa Dojo", what: "Members and payments for a sports club.", year: "2025", href: "https://github.com/r0od3x/casadojo" },
+  { name: "Iaido scoreboard", what: "Tournament scoring, run from the keyboard.", year: "2025", href: "https://github.com/r0od3x/iaido-scoreboard" },
 ];
 
-export type Game = {
-  slug: string;
-  index: string;
-  name: string;
-  tagline: string;
-  description: string;
-  facts: string[];
-  stack: string[];
-  status: string;
-  video: string;
-  poster: string;
-  caption: string;
-};
-
-// Game dev, as a hobby. Videos are 720p silent web encodes of the trailers.
-export const games: Game[] = [
-  {
-    slug: "save-the-rabbits",
-    index: "G1",
-    name: "Save the Rabbits!",
-    tagline: "Hold off foxes that evolved their own hunting.",
-    description:
-      "You're a park ranger defending a rabbit colony in a forest clearing. The foxes aren't scripted: each one runs a small neural network whose weights came out of a genetic algorithm, and every wave brings a later generation.",
-    facts: [
-      "Fox brains trained over 150 generations in EvoLab, my artificial-life lab",
-      "Generation-150 foxes catch 24 rabbits where generation 1 catches 3",
-      "Shipped on the web (TypeScript, Babylon.js), now being ported to Godot",
-    ],
-    stack: ["Godot 4.4", "GDScript", "TypeScript", "Neuroevolution"],
-    status: "Released on the web",
-    video: "/media/save-the-rabbits.mp4",
-    poster: "/media/save-the-rabbits.webp",
-    caption: "Gameplay, first person",
-  },
-  {
-    slug: "totally-normal-chess",
-    index: "G2",
-    name: "Totally Normal Chess",
-    tagline: "Chess, but not quite.",
-    description:
-      "Real chess, played with a deck of power-up cards that bend the rules. The 3D board, the camera and the whole interface are built in code on a shared design system.",
-    facts: [
-      "Bot opponent that looks 1 to 4 moves ahead and scores positions by material and placement",
-      "A separate, lighter policy decides when the bot plays its cards",
-      "Deck builder, power-ups, profile and lobby screens on one set of design tokens",
-    ],
-    stack: ["Godot 4.3", "GDScript", "Game AI"],
-    status: "In development",
-    video: "/media/totally-normal-chess.mp4",
-    poster: "/media/totally-normal-chess.webp",
-    caption: "Reel",
-  },
+export const cards = [
+  { id: "bomb", name: "Bomb", text: "One enemy piece won’t see this coming.", cost: 9 },
+  { id: "beam_me_up", name: "Beam Me Up", text: "A small craft collects one of your own pieces. It isn’t captured.", cost: 9 },
+  { id: "falling_hazard", name: "Falling Hazard", text: "One empty square is not as solid as it looks.", cost: 14 },
+  { id: "identity_crisis", name: "Identity Crisis", text: "One of your pieces forgets what it is.", cost: 9 },
+  { id: "final_verdict", name: "Guilty", text: "One enemy piece stands accused.", cost: 14 },
 ];
 
-export type TimelineItem = {
-  date: string;
-  year: string;
-  title: string;
-  org: string;
-  description: string;
-  points?: string[];
-  stack?: string[];
-  kind: "work" | "education" | "milestone";
-};
-
-// Chronological: from the start of the degree to now.
-export const timeline: TimelineItem[] = [
-  {
-    date: "Sep 2022",
-    year: "2022",
-    title: "Started engineering school",
-    org: "EMSI Casablanca",
-    kind: "education",
-    description: "Computer Science engineering, later specialising in AI & Data Science. Elected class delegate.",
-  },
-  {
-    date: "2024",
-    year: "2024",
-    title: "Silver, Coupe du Trône",
-    org: "National judo championship",
-    kind: "milestone",
-    description: "Second place nationally. These days I also referee.",
-  },
-  {
-    date: "Jul – Aug 2024",
-    year: "2024",
-    title: "Data & Analytics Intern",
-    org: "FedEx",
-    kind: "work",
-    description: "HR attendance analytics and automated KPI reporting.",
-    points: ["Attendance analytics app on Flask + PostgreSQL", "HR KPI reports generated through a REST API"],
-    stack: ["Flask", "PostgreSQL", "REST"],
-  },
-  {
-    date: "2025",
-    year: "2025",
-    title: "Organiser, 11th Careers Forum",
-    org: "EMSI Casablanca",
-    kind: "milestone",
-    description: "Logistics, partners and student outreach for the school's biggest event.",
-  },
-  {
-    date: "Jul – Aug 2025",
-    year: "2025",
-    title: "Data & AI Automation Intern",
-    org: "GPC, Gharb Papier et Carton",
-    kind: "work",
-    description: "Automated the data flows of a paper & cardboard manufacturer.",
-    points: [
-      "ETL from PDF, Excel, XML and REST into PostgreSQL",
-      "Tesseract OCR for scanned production documents",
-      "Real-time dashboards on top of it all",
-    ],
-    stack: ["Python", "PostgreSQL", "Tesseract"],
-  },
-  {
-    date: "Jul – Aug 2026",
-    year: "2026",
-    title: "Data Science & AI Intern",
-    org: "Crédit du Maroc",
-    kind: "work",
-    description: "Forecasting a bank's cash inflows and outflows for budget monitoring.",
-    points: [
-      "Cleaned and shaped historical financial data",
-      "ML pipeline forecasting inflows and outflows",
-      "Lag features to sharpen the forecasts",
-    ],
-    stack: ["Python", "Pandas", "Scikit-learn"],
-  },
-  {
-    date: "Now",
-    year: "Now",
-    title: "Final year",
-    org: "2026 → 2027",
-    kind: "milestone",
-    description: "Looking for an end-of-studies project (PFE) or internship in ML, computer vision or data.",
-  },
+/** One step each on the floor; `year` is what gets written on it. */
+export const record = [
+  { year: "22", when: "2022 to 2027", title: "EMSI Casablanca", where: "Engineering degree, AI and data science", what: "Five years of computer science, the last ones in artificial intelligence and data. Class delegate, and one of the organisers of the school’s 11th careers forum." },
+  { year: "24", when: "Summer 2024", title: "FedEx", where: "Data and analytics intern", what: "Built an attendance analytics system with Flask and PostgreSQL, and automated the HR indicators reported from it." },
+  { year: "25", when: "Summer 2025", title: "GPC", where: "Data and AI automation intern", what: "Built pipelines that read PDFs, scans, Excel and XML into one PostgreSQL database, and a desktop app that fills in customs certificates." },
+  { year: "26", when: "Summer 2026", title: "Crédit du Maroc", where: "Data science and AI intern", what: "Forecast cash inflows and outflows for each branch, and built a Power BI dashboard to follow the budget." },
+  { year: "27", when: "2026 to 2027", title: "Université Côte d’Azur", where: "Master IA2, double degree with EMSI", what: "Reactive AI, conversational agents, machine learning on GPUs and mobile AI. Both degrees finish in 2027." },
 ];
 
-export const education = [
-  { year: "2022 → 27", title: "Engineering degree, Computer Science (AI & Data Science)", place: "EMSI Casablanca" },
-  { year: "2026", title: "Deep Learning Specialization, 5 courses", place: "DeepLearning.AI" },
-  { year: "2024", title: "CS50x: Introduction to Computer Science", place: "HarvardX" },
-  { year: "2024", title: "Agile Project Management", place: "Google" },
-  { year: "2022", title: "Baccalaureate, Physical Sciences", place: "Morocco" },
+export const skills = [
+  { title: "Models", items: "PyTorch, scikit-learn, EfficientNet, ResNet, gradient boosting, time series, Q-learning, genetic algorithms" },
+  { title: "Agents", items: "LangGraph, LangChain, RAG, Qdrant, ChromaDB, MCP, Claude and OpenAI APIs" },
+  { title: "Data", items: "SQL, PostgreSQL, MongoDB, Power BI, ETL, Tesseract OCR, Pandas" },
+  { title: "Code", items: "Python, C++, CUDA, R, TypeScript, GDScript, Dart" },
+  { title: "Shipping", items: "FastAPI, React, Flutter, Docker, MLflow, Three.js, Godot" },
 ];
-
-export const contact = {
-  title: "Let's talk.",
-  description:
-    "I'm looking for an end-of-studies project (PFE) or an internship in machine learning, computer vision or data, for 2026–27. Email is the fastest way to reach me.",
-};
+export const certificates = [
+  { title: "Deep Learning Specialization, 5 courses", by: "DeepLearning.AI, 2026" },
+  { title: "CS50x", by: "HarvardX, 2024" },
+  { title: "Agile Project Management", by: "Google" },
+  { title: "AWS Certified AI Practitioner", by: "In preparation" },
+];
+export const life = "I speak Arabic, French and English, and some German. Outside work I compete in judo: second at the 2024 Coupe du Trône.";

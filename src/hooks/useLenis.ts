@@ -1,48 +1,35 @@
-import { useEffect } from "react";
 import Lenis from "lenis";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { useEffect } from "react";
 
-declare global {
-  interface Window {
-    __lenis?: Lenis;
-  }
+let lenis: Lenis | null = null;
+
+/** Smooth scrolling. Skipped for people who asked for less motion. */
+export function useLenis(enabled: boolean) {
+  useEffect(() => {
+    if (!enabled) return;
+    lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95 });
+    let id = requestAnimationFrame(function loop(t) {
+      lenis?.raf(t);
+      id = requestAnimationFrame(loop);
+    });
+    return () => {
+      cancelAnimationFrame(id);
+      lenis?.destroy();
+      lenis = null;
+    };
+  }, [enabled]);
 }
 
-/**
- * Drives smooth scrolling via Lenis and keeps GSAP's ScrollTrigger in sync
- * with it on every frame. This is the standard Lenis + GSAP integration
- * pattern: Lenis owns the actual scroll position, ScrollTrigger reads it.
- */
-export function useLenis() {
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+export function holdScroll(hold: boolean) {
+  document.documentElement.classList.toggle("held", hold);
+  if (hold) lenis?.stop();
+  else lenis?.start();
+}
 
-    if (prefersReducedMotion) return;
-
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      wheelMultiplier: 1,
-      touchMultiplier: 1.2,
-    });
-
-    lenis.on("scroll", ScrollTrigger.update);
-
-    // Keep a stable reference: ticker.remove() needs the same function
-    // that was added, otherwise the callback leaks after unmount.
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
-    // Expose for anchor navigation (Navbar) so jumps use the same easing.
-    window.__lenis = lenis;
-
-    return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      if (window.__lenis === lenis) window.__lenis = undefined;
-    };
-  }, []);
+export function goTo(act: string) {
+  const el = document.querySelector<HTMLElement>(`[data-act="${act}"]`);
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + scrollY + 2;
+  if (lenis) lenis.scrollTo(top, { duration: 2, force: true, easing: (t) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2) });
+  else window.scrollTo({ top });
 }

@@ -1,52 +1,52 @@
-# Mohamed Reda Ghalbi — Portfolio
+# ghalbireda.com
 
-Personal portfolio built with React 19, TypeScript, Tailwind CSS v4, GSAP and Lenis. Design notes live in [`DESIGN.md`](DESIGN.md).
+My portfolio. Behind the text is one floor of 1,600 tiles, 40 by 40, that rebuilds itself for each section: my portrait, storage racks, a gradient boosting surface, a plate of food, a timeline, a chessboard and a meadow.
 
-## Getting started
+Built with React 19, TypeScript, three.js, GSAP and Lenis. The design is explained in [`DESIGN.md`](DESIGN.md).
+
+## Run it
 
 ```bash
 npm install
 npm run dev       # http://localhost:5173
 npm run build     # type-checks, then builds to dist/
-npm run preview   # serve the production build locally
+npm run preview   # serves the build
 npm run lint
 ```
 
-## Project structure
+## Where things are
 
 ```
 src/
-  components/
-    layout/     Preloader, Navbar, Cursor
-    sections/   Hero, About, Work, Experience, GameDev, Toolbox, Education, Contact (+ footer)
-    figures/    Animated SVG diagrams for each project + useFigure (shared choreography)
-    ui/         PixelPortrait (canvas), Marquee, SectionLabel, RollText, ScrambleText,
-                LiveClock, ScrollProgress
-  data/         content.ts — every piece of copy, in one typed file
-  hooks/        useLenis, useFitText
-  lib/          gsap.ts (plugins + house ease), scroll.ts
-scripts/
-  gen_resume.py    regenerates public/resume.pdf     (pip install reportlab)
-  gen_og_image.py  regenerates public/og-image.png   (pip install pillow)
+  data/content.ts   every word on the site
+  data/tones.ts     page colour of each section
+  components/       Hud (top bar, menu), Sections, Big (headlines)
+  world/
+    World.ts        renderer, camera, scroll, events
+    floor.ts        the 40x40 tiles and how they change shape
+    acts/           one file per scene or group of scenes
+    rigs.ts         how the rabbits and foxes move
+  evolab/           the fox simulation from Save the Rabbits!
+public/
+  models/ audio/    from Totally Normal Chess and Save the Rabbits!
+  evolab/           the evolved brains, one set per saved generation
+scripts/            résumé and link preview
 ```
 
-## Editing content
+## Change something
 
-All text lives in `src/data/content.ts`. Words wrapped in `*asterisks*` in the About statement render as serif-italic accents. After changing experience or projects, update and re-run `python scripts/gen_resume.py` so the downloadable résumé stays in sync.
+- **Text:** `src/data/content.ts`. If a job or a project changes, edit `scripts/gen_resume.py` too and run it (`pip install reportlab`).
+- **A new scene:** write an `Act` in `src/world/acts/`, then add an `<Act id="its-id">` in `Sections.tsx` and a colour in `tones.ts`. Acts and sections must be in the same order. The floor works out the transition by itself.
+- **Link preview:** see the top of `scripts/gen_og_image.py`.
+- **Address:** `SITE_URL` in `vite.config.ts` fills in the canonical link, Open Graph tags, `robots.txt` and `sitemap.xml`.
 
-Game trailers live in `public/media/` as 720p silent H.264 (`-movflags +faststart`) with a WebP poster; keep each under ~5 MB.
+## Deploy
 
-The hero portrait is drawn from `public/avatar.webp` (the GitHub avatar); replace that file to change it.
+Static files in `dist/`. Vercel builds `main`.
 
-## Deploying
+## When 3D isn't an option
 
-Static site: `npm run build` outputs `dist/`, deployable as-is to Vercel, Netlify, Cloudflare Pages or GitHub Pages.
-
-Set **`VITE_SITE_URL`** (e.g. `https://your-domain.com`, no trailing slash) in the host's environment variables. It fills in the canonical URL and absolute Open Graph image URLs (needed for LinkedIn previews), and emits `robots.txt` + `sitemap.xml`.
-
-## Accessibility & performance
-
-- `prefers-reduced-motion`: no preloader, no smooth scroll, no pinning; all content static and readable.
-- Custom cursor and pointer effects are disabled on touch devices.
-- Nothing animates while off-screen (canvas, figure loops and the marquee all pause).
-- Fonts are self-hosted and split by unicode range; no third-party requests.
+- Reduced motion: scenes cut instead of flying, and nothing moves on its own.
+- No WebGL, or the GPU gives up: the same page as flat colour and text.
+- Sound is off until someone turns it on.
+- No third-party requests; fonts are self-hosted.

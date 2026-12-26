@@ -1,58 +1,62 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Hud } from "@/components/Hud";
+import { About, Chess, Contact, Hero, More, Projects, Rabbits, Record, Skills } from "@/components/Sections";
 import { useLenis } from "@/hooks/useLenis";
-import { ScrollTrigger } from "@/lib/gsap";
-import { Preloader } from "@/components/layout/Preloader";
-import { Cursor } from "@/components/layout/Cursor";
-import { Navbar } from "@/components/layout/Navbar";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { Marquee } from "@/components/ui/Marquee";
-import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Work } from "@/components/sections/Work";
-import { Experience } from "@/components/sections/Experience";
-import { GameDev } from "@/components/sections/GameDev";
-import { Toolbox } from "@/components/sections/Toolbox";
-import { Education } from "@/components/sections/Education";
-import { Contact } from "@/components/sections/Contact";
-import { marqueeWords } from "@/data/content";
+import { WorldContext } from "@/world/context";
+import type { World } from "@/world/World";
 
-function App() {
-  // ready: the preloader is lifting, page intros can start.
-  // loading: the preloader is still mounted.
-  const [ready, setReady] = useState(false);
-  const [loading, setLoading] = useState(true);
-  useLenis();
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export default function App() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const back = useRef<HTMLDivElement>(null);
+  const [world, setWorld] = useState<World | null>(null);
+  const [flat, setFlat] = useState(false);
+  useLenis(!still);
 
   useEffect(() => {
-    if (!ready) return;
-    // Re-measure once fonts have settled so pinned sections line up.
-    let id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    document.fonts.ready.then(() => {
-      id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    });
-    return () => cancelAnimationFrame(id);
-  }, [ready]);
+    let w: World | null = null;
+    let dead = false;
+    const goFlat = (why: unknown) => {
+      // No WebGL, or a lost graphics card: the page works without them.
+      console.warn("3D is off:", why);
+      document.documentElement.classList.add("flat");
+      setFlat(true);
+      setWorld(null);
+    };
+    void (async () => {
+      try {
+        const { World } = await import("@/world/World");
+        if (dead) return;
+        w = new World(canvas.current!, back.current!, still);
+        w.on("lost", () => { if (!dead) goFlat("context lost"); });
+        w.load();
+        w.begin();
+        setWorld(w);
+      } catch (e) {
+        w?.destroy();
+        goFlat(e);
+      }
+    })();
+    return () => { dead = true; w?.destroy(); };
+  }, []);
 
   return (
-    <>
-      {loading && <Preloader onReveal={() => setReady(true)} onDone={() => setLoading(false)} />}
-      <div aria-hidden className="grain" />
-      <ScrollProgress />
-      <Cursor />
-      <Navbar ready={ready} />
+    <WorldContext value={world}>
+      <div ref={back} className="back" aria-hidden />
+      <canvas ref={canvas} className="world" aria-hidden />
+      <Hud has3d={!flat} />
       <main>
-        <Hero ready={ready} />
-        <Marquee words={marqueeWords} />
+        <Hero />
         <About />
-        <Work />
-        <Experience />
-        <GameDev />
-        <Toolbox />
-        <Education />
+        <Projects />
+        <Record />
+        <Chess />
+        <Rabbits />
+        <More />
+        <Skills />
         <Contact />
       </main>
-    </>
+    </WorldContext>
   );
 }
-
-export default App;

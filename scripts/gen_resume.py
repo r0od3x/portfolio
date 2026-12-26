@@ -19,15 +19,15 @@ OUT = ROOT / "public" / "resume.pdf"
 
 INK = HexColor("#141414")
 GRAY = HexColor("#565656")
-BRASS = HexColor("#9C7A3E")
+BLUE = HexColor("#1746C8")
 LINE = HexColor("#D9D6CE")
 
 styles = getSampleStyleSheet()
 name_style = ParagraphStyle("Name", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=21, leading=25, textColor=INK, spaceAfter=2)
-role_style = ParagraphStyle("Role", parent=styles["Normal"], fontName="Helvetica", fontSize=10.5, textColor=BRASS, spaceAfter=3)
+role_style = ParagraphStyle("Role", parent=styles["Normal"], fontName="Helvetica", fontSize=10.5, textColor=BLUE, spaceAfter=3)
 meta_style = ParagraphStyle("Meta", parent=styles["Normal"], fontName="Helvetica", fontSize=8.8, textColor=GRAY)
-h2_style = ParagraphStyle("H2", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10, textColor=INK, spaceBefore=8, spaceAfter=4)
-body_style = ParagraphStyle("Body", parent=styles["Normal"], fontName="Helvetica", fontSize=9, textColor=INK, leading=12.6, alignment=TA_LEFT)
+h2_style = ParagraphStyle("H2", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10, textColor=INK, spaceBefore=5, spaceAfter=2.5)
+body_style = ParagraphStyle("Body", parent=styles["Normal"], fontName="Helvetica", fontSize=8.5, textColor=INK, leading=11, alignment=TA_LEFT)
 bullet_style = ParagraphStyle("Bullet", parent=body_style, leftIndent=9, bulletIndent=0, spaceAfter=1)
 small_style = ParagraphStyle("Small", parent=styles["Normal"], fontName="Helvetica", fontSize=8.6, textColor=GRAY, leading=12)
 date_style = ParagraphStyle("Date", parent=small_style, alignment=TA_RIGHT)
@@ -38,8 +38,8 @@ doc = SimpleDocTemplate(
     pagesize=A4,
     leftMargin=18 * mm,
     rightMargin=18 * mm,
-    topMargin=12 * mm,
-    bottomMargin=11 * mm,
+    topMargin=9 * mm,
+    bottomMargin=7 * mm,
     title="Mohamed Reda Ghalbi | Résumé",
     author="Mohamed Reda Ghalbi",
 )
@@ -53,7 +53,7 @@ def heading(text):
 
 
 def entry(title, org, date, bullets=(), note=None):
-    left = f"{title} &nbsp;<font color='#9C7A3E'>· {org}</font>" if org else title
+    left = f"{title} &nbsp;<font color='#1746C8'>· {org}</font>" if org else title
     row = Table(
         [[Paragraph(left, title_style), Paragraph(date, date_style)]],
         colWidths=[CONTENT_W - 38 * mm, 38 * mm],
@@ -71,7 +71,7 @@ def entry(title, org, date, bullets=(), note=None):
         story.append(Paragraph(note, small_style))
     for b in bullets:
         story.append(Paragraph(b, bullet_style, bulletText="•"))
-    story.append(Spacer(1, 3.5))
+    story.append(Spacer(1, 2))
 
 
 story.append(Paragraph("Mohamed Reda Ghalbi", name_style))
@@ -82,15 +82,15 @@ story.append(Paragraph(
     "<link href='https://www.linkedin.com/in/mohamed-reda-ghalbi-941b1126b/'>linkedin.com/in/mohamed-reda-ghalbi-941b1126b</link>",
     meta_style,
 ))
-story.append(Spacer(1, 7))
+story.append(Spacer(1, 4))
 story.append(HRFlowable(width="100%", thickness=0.75, color=LINE))
 
 heading("SUMMARY")
 story.append(Paragraph(
-    "Engineering student in Artificial Intelligence &amp; Data Science at EMSI Casablanca with hands-on "
+    "Engineering student in AI &amp; Data Science at EMSI Casablanca, in a double degree with Université Côte d'Azur "
+    "(Master IA2). Looking for a final-year internship (PFE) in 2027. Hands-on "
     "experience in predictive modelling, data pipelines and intelligent systems in banking and industrial "
-    "settings. I build ML end to end, from data preparation and model training to the APIs and apps that "
-    "put predictions in front of users.",
+    "settings, from data preparation and model training to the APIs and apps that use them.",
     body_style,
 ))
 
@@ -98,9 +98,8 @@ heading("EXPERIENCE")
 entry(
     "Data Science &amp; AI Intern", "Crédit du Maroc", "Jul – Aug 2026",
     [
-        "Prepared, cleaned and transformed historical financial data for predictive modelling.",
-        "Built a machine learning pipeline forecasting cash inflows and outflows.",
-        "Engineered temporal lag features to improve forecasting performance.",
+        "Built a machine learning pipeline forecasting cash inflows and outflows, from cleaning historical "
+        "financial data to engineering temporal lag features.",
         "Contributed to the design of a decision-support system for budget tracking (Python, Pandas, Scikit-learn).",
     ],
 )
@@ -120,6 +119,21 @@ entry(
 
 heading("PROJECTS")
 entry(
+    "MaintiDoc: Assistant for Storage Maintenance", "", "2026",
+    ["LangGraph agent over Qdrant and BGE-M3 with cited answers, photo-based model identification and tickets "
+     "that need a second person's approval. 150 test scenarios on a fictional corpus: right page in the top 5 "
+     "for 97%, no access-rights leaks."],
+)
+entry(
+    "minixgb: Gradient Boosting from Scratch", "", "2026",
+    ["C++/OpenMP engine with an R package and exact TreeSHAP. Histogram splits cut training from 381.6 s to 3.4 s "
+     "(100,000 rows, 30 features, 100 rounds); CUDA version in progress."],
+)
+entry(
+    "Save the Rabbits!: Neuroevolution Game", "", "2026",
+    ["Foxes whose neural networks evolved by genetic algorithm; TypeScript simulation, now being rebuilt in Godot."],
+)
+entry(
     "NutriVision AI: Food Recognition &amp; Nutrition Estimation", "", "Jan – Mar 2026",
     [
         "Multi-task deep learning pipeline (EfficientNet-B3 + regression head) predicting calories, mass and "
@@ -132,16 +146,12 @@ entry(
     "MedAI: Multi-Agent Medical Pre-Consultation", "", "2026",
     ["LangGraph pipeline (orchestrator, triage, doctor validation, synthesis) with FastAPI backend and Streamlit UI."],
 )
-entry(
-    "SugarSight: Diabetes Prediction Platform", "", "Apr 2025",
-    ["End-to-end ML pipeline (Random Forest, ~81% test accuracy) with FastAPI backend and OpenAI-powered replies."],
-)
 
 heading("SKILLS")
 skills = [
-    ["Languages", "Python (advanced), SQL, JavaScript, HTML/CSS"],
-    ["ML &amp; AI", "PyTorch, Scikit-learn, EfficientNet, ResNet, multi-task regression, LangGraph, LangChain, RAG, LLM APIs (Claude, GPT-4)"],
-    ["Data", "Pandas, NumPy, ETL pipelines, OCR (Tesseract), Matplotlib, Seaborn, PostgreSQL, MongoDB"],
+    ["Languages", "Python (advanced), C++, SQL, R, TypeScript/JavaScript"],
+    ["ML &amp; AI", "PyTorch, Scikit-learn, EfficientNet, ResNet, multi-task regression, LangGraph, LangChain, RAG, Qdrant, MCP, LLM APIs (Claude, GPT-4)"],
+    ["Data", "Pandas, NumPy, ETL pipelines, OCR (Tesseract), Matplotlib, Seaborn, PostgreSQL, MongoDB, Power BI"],
     ["Engineering", "FastAPI, Flask, REST APIs, React, Flutter, Git, Linux, Google Colab"],
 ]
 t = Table([[Paragraph(f"<b>{k}</b>", body_style), Paragraph(v, body_style)] for k, v in skills],
@@ -149,8 +159,8 @@ t = Table([[Paragraph(f"<b>{k}</b>", body_style), Paragraph(v, body_style)] for 
 t.setStyle(TableStyle([
     ("VALIGN", (0, 0), (-1, -1), "TOP"),
     ("LEFTPADDING", (0, 0), (-1, -1), 0),
-    ("TOPPADDING", (0, 0), (-1, -1), 1.5),
-    ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
+    ("TOPPADDING", (0, 0), (-1, -1), 0.5),
+    ("BOTTOMPADDING", (0, 0), (-1, -1), 0.5),
 ]))
 story.append(t)
 
@@ -163,7 +173,8 @@ story.append(Paragraph(
 story.append(Paragraph("<b>CS50x</b>, HarvardX, 2024 &nbsp;·&nbsp; <b>Agile Project Management</b>, Google", body_style))
 
 heading("EDUCATION")
-entry("Engineering Degree: Computer Science, AI &amp; Data Science", "EMSI Casablanca", "2022 – present")
+entry("Master IA2 (double degree)", "Université Côte d'Azur, taught at EMSI", "2026 – 2027")
+entry("Engineering Degree: Computer Science, AI &amp; Data Science", "EMSI Casablanca", "2022 – 2027")
 entry("Baccalaureate in Physical Sciences", "", "2022")
 
 heading("LANGUAGES &amp; ACTIVITIES")
